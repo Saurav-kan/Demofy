@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <h1>Demofy</h1>
+    <p class="subtitle">Perfect demo videos</p>
+
+    <div class="record-target">
+      <label>Record on page</label>
+      <div class="record-options">
+        <label class="radio-label">
+          <input type="radio" name="recordTarget" value="current" checked>
+          Current tab
+        </label>
+        <label class="radio-label">
+          <input type="radio" name="recordTarget" value="url">
+          Open URL
+        </label>
+      </div>
+      <input type="url" id="recordUrl" placeholder="https://example.com" class="hidden">
+    </div>
+    <div class="controls">
+      <button id="recordBtn" class="btn btn-record">Start Recording</button>
+      <button id="timestampBtn" class="btn btn-timestamp" disabled>Add Timestamp</button>
+    </div>
+
+    <div class="settings">
+      <label>
+        Sample interval (ms)
+        <input type="number" id="sampleInterval" value="50" min="20" max="200" step="10">
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" id="smoothType">
+        Smooth type (types on click, auto-trims dead time)
+      </label>
+    </div>
+
+    <div class="links">
+      <a id="openOptions" href="#">Open Editor</a>
+      <a id="editInPage" href="#">Edit in Page</a>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

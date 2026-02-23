@@ -1,0 +1,105 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Demofy Recording",
+  "description": "Timestamped behavior recording for demo playback",
+  "type": "object",
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "url": { "type": "string", "description": "Page URL when recording started" },
+        "viewport": {
+          "type": "object",
+          "properties": {
+            "width": { "type": "number" },
+            "height": { "type": "number" }
+          }
+        },
+        "sampleIntervalMs": { "type": "number", "description": "Interval between mouse position samples" },
+        "recordedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "events": {
+      "type": "array",
+      "description": "Chronologically ordered list of timestamped behaviors",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": { "const": "mousemove" },
+              "timestamp": { "type": "number", "description": "Milliseconds from recording start" },
+              "x": { "type": "number" },
+              "y": { "type": "number" }
+            },
+            "required": ["type", "timestamp", "x", "y"]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": { "const": "click" },
+              "timestamp": { "type": "number" },
+              "x": { "type": "number" },
+              "y": { "type": "number" },
+              "button": { "type": "string", "enum": ["left", "right", "middle"] }
+            },
+            "required": ["type", "timestamp", "x", "y"]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": { "const": "keydown" },
+              "timestamp": { "type": "number" },
+              "key": { "type": "string" },
+              "code": { "type": "string" }
+            },
+            "required": ["type", "timestamp", "key"]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": { "const": "keyup" },
+              "timestamp": { "type": "number" },
+              "key": { "type": "string" },
+              "code": { "type": "string" }
+            },
+            "required": ["type", "timestamp", "key"]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": { "const": "timestamp" },
+              "timestamp": { "type": "number" },
+              "label": { "type": "string", "description": "Optional user-added label" }
+            },
+            "required": ["type", "timestamp"],
+            "description": "Manual timestamp added by user during recording"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": { "const": "scroll" },
+              "timestamp": { "type": "number" },
+              "scrollX": { "type": "number" },
+              "scrollY": { "type": "number" }
+            },
+            "required": ["type", "timestamp", "scrollX", "scrollY"]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": { "const": "smoothType" },
+              "timestamp": { "type": "number" },
+              "x": { "type": "number" },
+              "y": { "type": "number" },
+              "value": { "type": "string" },
+              "msPerChar": { "type": "number" }
+            },
+            "required": ["type", "timestamp", "x", "y", "value"]
+          }
+        ]
+      }
+    }
+  },
+  "required": ["metadata", "events"]
+}

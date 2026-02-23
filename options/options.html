@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Demofy Editor</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Demofy</h1>
+      <nav>
+        <button id="navRecordings" class="nav-btn active">Recordings</button>
+        <button id="navEditor" class="nav-btn">Editor</button>
+        <button id="navSettings" class="nav-btn">Settings</button>
+      </nav>
+    </header>
+
+    <main class="main">
+      <!-- Recordings list view -->
+      <section id="recordingsView" class="view active">
+        <div class="recordings-header">
+          <h2>Your Recordings</h2>
+          <div class="recordings-actions">
+            <button id="importBtn" class="btn btn-secondary">Import JSON</button>
+            <input type="file" id="importInput" accept=".json" hidden>
+          </div>
+        </div>
+        <ul id="recordingsList" class="recordings-list"></ul>
+        <p id="noRecordings" class="empty-state">No recordings yet. Start a recording from the extension popup.</p>
+      </section>
+
+      <!-- Editor view -->
+      <section id="editorView" class="view">
+        <div id="editorPlaceholder" class="editor-placeholder">
+          <p>Select a recording to edit</p>
+        </div>
+        <div id="editorContent" class="editor-content hidden">
+          <div class="editor-toolbar">
+            <button id="backToList" class="btn btn-secondary">← Back</button>
+            <h2 id="editorTitle">Recording</h2>
+            <div class="editor-actions">
+              <button id="undoBtn" class="btn btn-secondary" title="Undo">↶</button>
+              <button id="redoBtn" class="btn btn-secondary" title="Redo">↷</button>
+              <button id="smoothBtn" class="btn btn-secondary">Smooth Segment</button>
+              <button id="speedBtn" class="btn btn-secondary">Cursor Speed</button>
+              <button id="trimBtn" class="btn btn-secondary">Trim</button>
+              <button id="stopReplayBtn" class="btn btn-secondary" style="display:none">Stop Replay</button>
+              <button id="editInPageBtn" class="btn btn-secondary">Edit in Page</button>
+              <button id="replayBtn" class="btn btn-primary">Replay</button>
+              <button id="recordVideoBtn" class="btn btn-primary">Record Video</button>
+              <button id="exportBtn" class="btn btn-secondary">Export JSON</button>
+            </div>
+          </div>
+          <div class="editor-layout">
+            <div class="timeline-section">
+              <h3>Timeline</h3>
+              <div id="timeline" class="timeline"></div>
+              <div class="timeline-controls">
+                <button id="zoomIn" class="btn btn-icon">+</button>
+                <button id="zoomOut" class="btn btn-icon">−</button>
+                <span id="zoomLabel">100%</span>
+              </div>
+            </div>
+            <div class="events-section">
+              <h3>Events</h3>
+              <div id="eventList" class="event-list"></div>
+            </div>
+            <div class="edit-panel">
+              <h3>Edit</h3>
+              <div id="editPanel" class="edit-panel-content"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings view -->
+      <section id="settingsView" class="view">
+        <h2>Settings</h2>
+        <div class="settings-form">
+          <label>
+            Sample interval (ms)
+            <input type="number" id="settingSampleInterval" value="50" min="20" max="200" step="10">
+          </label>
+          <label>
+            Timestamp hotkey
+            <input type="text" id="settingTimestampHotkey" value="Ctrl+Shift+T" readonly>
+          </label>
+          <label>
+            Default cursor speed
+            <input type="number" id="settingCursorSpeed" value="1" min="0.25" max="2" step="0.25">
+          </label>
+          <label>
+            Video capture format
+            <select id="settingCaptureFormat">
+              <option value="webm">WebM</option>
+              <option value="mp4">MP4</option>
+            </select>
+            <span class="setting-hint">MP4 may fall back to WebM if unsupported</span>
+          </label>
+          <label>
+            <input type="checkbox" id="settingIncludeAudio">
+            Include audio in capture
+          </label>
+          <label>
+            Smooth type speed (ms per character)
+            <input type="number" id="settingSmoothTypeMsPerChar" value="50" min="20" max="200" step="10">
+          </label>
+          <label>
+            Auto trim buffer (ms after typing before next action)
+            <input type="number" id="settingSmoothTypeBuffer" value="300" min="100" max="1000" step="50">
+          </label>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

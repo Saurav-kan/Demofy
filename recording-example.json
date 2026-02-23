@@ -1,0 +1,17 @@
+{
+  "metadata": {
+    "url": "https://example.com/demo",
+    "viewport": { "width": 1920, "height": 1080 },
+    "sampleIntervalMs": 50,
+    "recordedAt": "2025-02-22T12:00:00.000Z"
+  },
+  "events": [
+    { "type": "mousemove", "timestamp": 0, "x": 100, "y": 200 },
+    { "type": "mousemove", "timestamp": 50, "x": 105, "y": 210 },
+    { "type": "mousemove", "timestamp": 100, "x": 110, "y": 220 },
+    { "type": "click", "timestamp": 150, "x": 110, "y": 220, "button": "left" },
+    { "type": "timestamp", "timestamp": 150, "label": "Open menu" },
+    { "type": "keydown", "timestamp": 200, "key": "a", "code": "KeyA" },
+    { "type": "keyup", "timestamp": 250, "key": "a", "code": "KeyA" }
+  ]
+}
